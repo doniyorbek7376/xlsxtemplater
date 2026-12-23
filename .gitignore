@@ -1,0 +1,9 @@
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Go build, test and profiling output
+*.test
+*.out
+*.prof

@@ -1,0 +1,334 @@
+{
+ "Sheets": [
+  {
+   "Name": "Sheet1",
+   "FrozenRows": 0,
+   "FrozenColumns": 0,
+   "Columns": {},
+   "Heights": {},
+   "Merges": null,
+   "Cells": [
+    {
+     "Ref": "A1",
+     "Type": "text",
+     "Value": "font",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 14,
+      "Name": "Cambria",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF3366CC",
+      "Bold": true,
+      "Italic": true,
+      "Underline": true,
+      "Strike": true
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "B1",
+     "Type": "text",
+     "Value": "fill",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "solid",
+      "BgColor": "",
+      "FgColor": "FFFFEB9C"
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "C1",
+     "Type": "text",
+     "Value": "borders",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "thin",
+      "LeftColor": "FF112233",
+      "Right": "medium",
+      "RightColor": "FF445566",
+      "Top": "double",
+      "TopColor": "FF778899",
+      "Bottom": "dashed",
+      "BottomColor": "FFAABBCC"
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "D1",
+     "Type": "text",
+     "Value": "align",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "right",
+      "Indent": 2,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "center",
+      "WrapText": true
+     }
+    },
+    {
+     "Ref": "E1",
+     "Type": "text",
+     "Value": "rotate",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "center",
+      "Indent": 0,
+      "ShrinkToFit": true,
+      "TextRotation": 90,
+      "Vertical": "top",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "F1",
+     "Type": "number",
+     "Value": "1234.5",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "solid",
+      "BgColor": "",
+      "FgColor": "FFFFEB9C"
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "G1",
+     "Type": "number",
+     "Value": "1234.5",
+     "NumFmt": "#,##0.00",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "solid",
+      "BgColor": "",
+      "FgColor": "FFFFEB9C"
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "H1",
+     "Type": "text",
+     "Value": "none",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    }
+   ]
+  }
+ ]
+}

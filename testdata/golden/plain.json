@@ -1,0 +1,254 @@
+{
+ "Sheets": [
+  {
+   "Name": "Sheet1",
+   "FrozenRows": 0,
+   "FrozenColumns": 0,
+   "Columns": {},
+   "Heights": {},
+   "Merges": null,
+   "Cells": [
+    {
+     "Ref": "A1",
+     "Type": "text",
+     "Value": "Title",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "B1",
+     "Type": "text",
+     "Value": "Анальгин",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "C1",
+     "Type": "text",
+     "Value": "Дата: 2026-12-23",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "A2",
+     "Type": "text",
+     "Value": "23.12.2026",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "B2",
+     "Type": "text",
+     "Value": "АНАЛЬГИН",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "C2",
+     "Type": "text",
+     "Value": "A \u0026 B \u003cc\u003e",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    }
+   ]
+  }
+ ]
+}

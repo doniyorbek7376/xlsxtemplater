@@ -1,26 +1,30 @@
 package xlsxtemplater
 
 import (
+	"iter"
 	"reflect"
 	"strings"
 )
 
-func extractSlice(content any, path string) []any {
-	extracted := extractContent(content, path)
+// rangeItems yields what a range over path goes through: the items of a slice, or the value
+// itself when it is not one.
+func rangeItems(content any, path string) iter.Seq[any] {
+	return func(yield func(any) bool) {
+		extracted := extractContent(content, path)
 
-	rv := reflect.ValueOf(extracted)
-	if rv.Kind() != reflect.Slice && rv.Kind() != reflect.Array {
-		return []any{extracted}
+		rv := reflect.ValueOf(extracted)
+		if rv.Kind() != reflect.Slice && rv.Kind() != reflect.Array {
+			yield(extracted)
+
+			return
+		}
+
+		for i := range rv.Len() {
+			if !yield(rv.Index(i).Interface()) {
+				return
+			}
+		}
 	}
-
-	items := []any{}
-	for i := 0; i < rv.Len(); i++ {
-		item := rv.Index(i).Interface()
-
-		items = append(items, item)
-	}
-
-	return items
 }
 
 func extractContent(content any, path string) any {
