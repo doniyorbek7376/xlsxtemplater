@@ -7,7 +7,7 @@ import (
 	"sync"
 	"text/template"
 
-	"codeberg.org/tealeg/xlsx/v4"
+	"github.com/vensas/hypaxel/go"
 )
 
 var bufferPool = sync.Pool{
@@ -43,7 +43,7 @@ type Sheet struct {
 	Name  string
 	Nodes []Node
 
-	sheet *xlsx.Sheet
+	layout sheetLayout
 }
 
 func (n *Sheet) AddChild(child Node) {
@@ -60,7 +60,7 @@ type Row struct {
 	IsElse  bool
 	Expr    string
 
-	row *xlsx.Row
+	height float64
 }
 
 type Cell struct {
@@ -69,7 +69,37 @@ type Cell struct {
 	Raw      string
 
 	Template *template.Template
-	cell     *xlsx.Cell
+	// key is set when the whole cell is {{ .key }}, or {{ .key | format_number }} with formatNumber.
+	key          string
+	formatNumber bool
+
+	style hypaxel.Style
+	// numberStyle is for a format_number value: a General cell shows it with #,##0.00.
+	numberStyle    hypaxel.Style
+	hMerge, vMerge int
+}
+
+// cellValue is what a cell shows: a number when isNumber, otherwise text.
+type cellValue struct {
+	text   string
+	number float64
+
+	isNumber bool
+	// formatted tells a format_number value.
+	formatted bool
+}
+
+func (c *Cell) value(content any) cellValue {
+	if value, ok := c.simpleValue(content); ok {
+		return value
+	}
+
+	text := c.GetValue(content)
+	if number, formatted, ok := decodeNumber(text); ok {
+		return cellValue{number: number, isNumber: true, formatted: formatted}
+	}
+
+	return cellValue{text: text}
 }
 
 func (c Cell) GetValue(content any) string {
@@ -92,6 +122,38 @@ func (c Cell) GetValue(content any) string {
 	}
 
 	return buf.String()
+}
+
+// simpleValue reads a cell with a key without running its template, for the values that
+// surely print the same way. It does not allocate, unlike a template.
+func (c *Cell) simpleValue(content any) (cellValue, bool) {
+	if c.key == "" {
+		return cellValue{}, false
+	}
+
+	values, ok := content.(map[string]any)
+	if !ok {
+		return cellValue{}, false
+	}
+
+	value := values[c.key]
+	switch value.(type) {
+	case string, int, int32, int64, uint32, uint64, float64:
+	default:
+		return cellValue{}, false
+	}
+
+	if number, ok := plainNumberValue(value); ok {
+		if c.formatNumber {
+			number = roundFormatted(number)
+		}
+
+		return cellValue{number: number, isNumber: true, formatted: c.formatNumber}, true
+	}
+
+	text, ok := value.(string)
+
+	return cellValue{text: text}, ok
 }
 
 type Range struct {

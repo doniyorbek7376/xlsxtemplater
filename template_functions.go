@@ -21,9 +21,9 @@ func getDefaultTemplateFunctions() template.FuncMap {
 		"multiply": func(a any, b any) float64 {
 			return parseFloat(a) * parseFloat(b)
 		},
-		"format_date":   FormatDate,
-		"to_number":     parseFloat,
-		"format_number": formatNumber,
+		"format_date":    FormatDate,
+		"to_number":      parseFloat,
+		formatNumberFunc: formatNumber,
 	}
 }
 

@@ -12,6 +12,7 @@ import (
 
 const (
 	captureNumberFunc = "xlsxtemplater_capture_number"
+	formatNumberFunc  = "format_number"
 
 	// numberMarker and formattedNumberMarker prefix the output of a cell's
 	// template when its value is a number, so render can write a numeric cell.
@@ -45,10 +46,14 @@ func (n formattedNumber) String() string {
 // 2 decimals, or the value printed as text when it is not a number.
 func formatNumber(value any) any {
 	if number, ok := plainNumberValue(value); ok {
-		return formattedNumber(math.Round(number*100) / 100)
+		return formattedNumber(roundFormatted(number))
 	}
 
 	return FormatNumberForExcel(value)
+}
+
+func roundFormatted(number float64) float64 {
+	return math.Round(number*100) / 100
 }
 
 // markNumberCell appends captureNumber to the pipeline of a cell whose whole
@@ -71,6 +76,46 @@ func markNumberCell(tmpl *template.Template) {
 		Pos:      last.Pos,
 		Args:     []tparse.Node{capture},
 	})
+}
+
+// simpleKey is the key of a template that is only {{ .key }} or {{ .key | format_number }},
+// otherwise "".
+func simpleKey(tmpl *template.Template) (key string, formatNumber bool) {
+	nodes := tmpl.Root.Nodes
+	if len(nodes) != 1 {
+		return "", false
+	}
+
+	action, ok := nodes[0].(*tparse.ActionNode)
+	if !ok || len(action.Pipe.Decl) > 0 {
+		return "", false
+	}
+
+	commands := action.Pipe.Cmds
+	if len(commands) > 2 || len(commands[0].Args) != 1 {
+		return "", false
+	}
+
+	if len(commands) == 2 {
+		function, ok := commands[1].Args[0].(*tparse.IdentifierNode)
+		if !ok || function.Ident != formatNumberFunc || len(commands[1].Args) != 1 {
+			return "", false
+		}
+
+		formatNumber = true
+	}
+
+	field, ok := commands[0].Args[0].(*tparse.FieldNode)
+	if !ok || len(field.Ident) != 1 {
+		return "", false
+	}
+
+	return field.Ident[0], formatNumber
+}
+
+// isBuiltinFormatNumber tells whether format_number is not replaced by the caller's own.
+func isBuiltinFormatNumber(funcs template.FuncMap) bool {
+	return reflect.ValueOf(funcs[formatNumberFunc]).Pointer() == reflect.ValueOf(formatNumber).Pointer()
 }
 
 func captureNumber(value any) any {
@@ -113,7 +158,7 @@ func plainNumberValue(value any) (float64, bool) {
 		return 0, false
 	}
 
-	digits := len(strings.TrimPrefix(strings.Replace(s, ".", "", 1), "-"))
+	digits := len(s) - strings.Count(s, ".") - strings.Count(s, "-")
 	if digits > maxPlainNumberDigits {
 		return 0, false
 	}
@@ -142,15 +187,4 @@ func numericValue(v reflect.Value) (float64, bool) {
 
 func isFinite(number float64) bool {
 	return !math.IsNaN(number) && !math.IsInf(number, 0)
-}
-
-// numberFormat is the number format of a rendered number: the template cell's
-// own, or what format_number displays when the cell is General.
-func (c Cell) numberFormat(formatted bool) string {
-	numFmt := c.cell.NumFmt
-	if formatted && (numFmt == "" || strings.EqualFold(numFmt, "general")) {
-		return formatNumberNumFmt
-	}
-
-	return numFmt
 }

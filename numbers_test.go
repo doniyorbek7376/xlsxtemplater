@@ -227,8 +227,13 @@ func TestGenerateNumericCells(t *testing.T) {
 				t.Fatal(err)
 			}
 
-			if got.Type() != tt.wantType {
-				t.Errorf("type = %v; want %v", got.Type(), tt.wantType)
+			gotType := got.Type()
+			if gotType == xlsx.CellTypeInline {
+				gotType = xlsx.CellTypeString // text either way, stored differently
+			}
+
+			if gotType != tt.wantType {
+				t.Errorf("type = %v; want %v", gotType, tt.wantType)
 			}
 
 			if got.Value != tt.wantValue {

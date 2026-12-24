@@ -1,0 +1,214 @@
+{
+ "Sheets": [
+  {
+   "Name": "Sheet1",
+   "FrozenRows": 0,
+   "FrozenColumns": 0,
+   "Columns": {},
+   "Heights": {},
+   "Merges": null,
+   "Cells": [
+    {
+     "Ref": "A2",
+     "Type": "text",
+     "Value": "",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "medium",
+      "LeftColor": "FF000000",
+      "Right": "medium",
+      "RightColor": "FF000000",
+      "Top": "medium",
+      "TopColor": "FF000000",
+      "Bottom": "medium",
+      "BottomColor": "FF000000"
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "B2",
+     "Type": "text",
+     "Value": "x",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "medium",
+      "LeftColor": "FF000000",
+      "Right": "medium",
+      "RightColor": "FF000000",
+      "Top": "medium",
+      "TopColor": "FF000000",
+      "Bottom": "medium",
+      "BottomColor": "FF000000"
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "C2",
+     "Type": "text",
+     "Value": "",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "medium",
+      "LeftColor": "FF000000",
+      "Right": "medium",
+      "RightColor": "FF000000",
+      "Top": "medium",
+      "TopColor": "FF000000",
+      "Bottom": "medium",
+      "BottomColor": "FF000000"
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "D2",
+     "Type": "text",
+     "Value": "y",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 12,
+      "Name": "Verdana",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "medium",
+      "LeftColor": "FF000000",
+      "Right": "medium",
+      "RightColor": "FF000000",
+      "Top": "medium",
+      "TopColor": "FF000000",
+      "Bottom": "medium",
+      "BottomColor": "FF000000"
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "A5",
+     "Type": "text",
+     "Value": "z",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,8 @@ Generate Excel (.xlsx) files from templates using Go's `text/template` syntax.
 go get github.com/doniyorbek7376/xlsxtemplater
 ```
 
+Requires Go 1.27 or later.
+
 ## Usage
 
 ```go
@@ -37,6 +39,30 @@ content := map[string]any{
 
 err := xlsxtemplater.Generate("template.xlsx", content, "generated.xlsx")
 ```
+
+### Large exports
+
+Rows are written to the output one by one, so memory does not grow with their number. A parsed
+`Template` can be shared between goroutines, and `RenderTo` writes to any `io.Writer`:
+
+```go
+tmpl, err := xlsxtemplater.ParseTemplate("template.xlsx")
+if err != nil {
+    return err
+}
+
+err = tmpl.RenderTo(content, w)
+```
+
+After an error from `RenderTo`, discard what was written. `Render` and `Generate` leave no file
+behind and keep an existing one.
+
+### Limits
+
+- `ParseTemplate` returns `ErrUnsupportedFormat`, naming the cell, for hyperlinks, pattern fills other
+  than solid, and colours that cannot be read.
+- A text longer than 32,767 characters, Excel's limit for a cell, is an error.
+- Formulas, rich text, page setup and images of the template are not carried over.
 
 ## Template Syntax
 

@@ -1,0 +1,294 @@
+{
+ "Sheets": [
+  {
+   "Name": "Sheet1",
+   "FrozenRows": 0,
+   "FrozenColumns": 0,
+   "Columns": {},
+   "Heights": {},
+   "Merges": null,
+   "Cells": [
+    {
+     "Ref": "A1",
+     "Type": "text",
+     "Value": "a\nb",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "B1",
+     "Type": "text",
+     "Value": "  a  b ",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "C1",
+     "Type": "text",
+     "Value": "💊 дори",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "D1",
+     "Type": "text",
+     "Value": "_x0041_",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "E1",
+     "Type": "text",
+     "Value": "\u003ca href=\"x\"\u003e\u0026amp;\u003c/a\u003e",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "F1",
+     "Type": "text",
+     "Value": "a\tb",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    },
+    {
+     "Ref": "G1",
+     "Type": "text",
+     "Value": "a�b",
+     "NumFmt": "General",
+     "Font": {
+      "Size": 11,
+      "Name": "Arial",
+      "Family": 0,
+      "Charset": 0,
+      "Color": "FF000000",
+      "Bold": false,
+      "Italic": false,
+      "Underline": false,
+      "Strike": false
+     },
+     "Fill": {
+      "PatternType": "",
+      "BgColor": "",
+      "FgColor": ""
+     },
+     "Border": {
+      "Left": "",
+      "LeftColor": "",
+      "Right": "",
+      "RightColor": "",
+      "Top": "",
+      "TopColor": "",
+      "Bottom": "",
+      "BottomColor": ""
+     },
+     "Align": {
+      "Horizontal": "",
+      "Indent": 0,
+      "ShrinkToFit": false,
+      "TextRotation": 0,
+      "Vertical": "",
+      "WrapText": false
+     }
+    }
+   ]
+  }
+ ]
+}

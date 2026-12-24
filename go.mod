@@ -1,8 +1,11 @@
 module github.com/doniyorbek7376/xlsxtemplater
 
-go 1.25.7
+go 1.27
 
-require codeberg.org/tealeg/xlsx/v4 v4.1.0
+require (
+	codeberg.org/tealeg/xlsx/v4 v4.1.0
+	github.com/vensas/hypaxel/go v0.5.0
+)
 
 require (
 	github.com/frankban/quicktest v1.14.6 // indirect
