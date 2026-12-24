@@ -5,14 +5,18 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"iter"
+	"maps"
 	"math"
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"text/template"
+	"time"
 
 	"codeberg.org/tealeg/xlsx/v4"
 	"github.com/vensas/hypaxel/go"
@@ -252,6 +256,29 @@ func (stringer) String() string { return "12" }
 
 type named string
 
+// wrapped is text that must not become a number.
+type wrapped struct{ s string }
+
+func (w wrapped) String() string { return w.s }
+
+type pointerStringer struct{ s string }
+
+func (p *pointerStringer) String() string { return p.s }
+
+type stringerError struct{ wrapped }
+
+func (stringerError) Error() string { return "as an error" }
+
+type stringerFormatter struct{ wrapped }
+
+func (stringerFormatter) Format(state fmt.State, _ rune) {
+	_, _ = io.WriteString(state, "as formatted")
+}
+
+type panicking struct{}
+
+func (panicking) String() string { panic("no text") }
+
 func TestSimpleCellMatchesTemplate(t *testing.T) {
 	content := map[string]any{
 		"text": "abc", "number": "1234", "decimal": "-12.555", "long": "123456789012", "eleven": "1234567890.1",
@@ -259,6 +286,10 @@ func TestSimpleCellMatchesTemplate(t *testing.T) {
 		"float": 1.255, "tiny": 1e-07, "big": 1e21, "negzero": math.Copysign(0, -1), "empty": "", "nil": nil, "bool": true,
 		"stringer": stringer{}, "struct": struct{ A int }{1}, "slice": []int{1}, "named": named("5"), "html": "<b>&",
 		"nan": math.NaN(), "inf": math.Inf(1), "error": errDiskFull, "formatted": formattedNumber(5.5), "int8": int8(4),
+		"wrapped": wrapped{"0042"}, "wrapped_number": wrapped{"42"}, "wrapped_empty": wrapped{}, "pointer": &wrapped{"p"},
+		"nil_pointer": (*wrapped)(nil), "pointer_stringer": &pointerStringer{"p"}, "unaddressable": pointerStringer{"p"},
+		"stringer_error": stringerError{wrapped{"s"}}, "formatter": stringerFormatter{wrapped{"s"}}, "panicking": panicking{},
+		"time": time.Date(2026, 12, 24, 10, 0, 0, 0, time.UTC),
 	}
 
 	keys := []string{"missing"}
@@ -313,7 +344,7 @@ func TestRowsDoNotAllocate(t *testing.T) {
 
 	tmpl, err := ParseTemplate(buildTemplate(t, oneSheet(
 		[]string{"{{ range .items }}"},
-		[]string{"{{ .text }}", "{{ .decimal }}", "{{ .count }}", "{{ .sum | format_number }}", "static"},
+		[]string{"{{ .text }}", "{{ .decimal }}", "{{ .count }}", "{{ .sum | format_number }}", "{{ .code }}", "static"},
 		[]string{"{{ end }}"},
 	)))
 	if err != nil {
@@ -322,7 +353,7 @@ func TestRowsDoNotAllocate(t *testing.T) {
 
 	items := make([]map[string]any, rows)
 	for i := range items {
-		items[i] = map[string]any{"text": "Значение", "decimal": "12.5", "count": 1000 + i, "sum": float64(i) + 0.255}
+		items[i] = map[string]any{"text": "Значение", "decimal": "12.5", "count": 1000 + i, "sum": float64(i) + 0.255, "code": wrapped{"0042"}}
 	}
 	content := map[string]any{"items": items}
 
@@ -385,5 +416,83 @@ func TestRenderPanicLeavesNothing(t *testing.T) {
 
 	if entries, _ := os.ReadDir(dir); len(entries) != 0 {
 		t.Errorf("left behind: %v", entries)
+	}
+}
+
+// A range also goes through an iterator, so the caller need not hold all rows.
+func TestRangeIterator(t *testing.T) {
+	template := buildTemplate(t, oneSheet(
+		[]string{"{{ range .items }}"}, []string{"{{ .name }}", "{{ .sum | format_number }}"}, []string{"{{ end }}"}, []string{"end"},
+	))
+	rows := []map[string]any{{"name": "a", "sum": 1.5}, {"name": "b", "sum": 2}}
+
+	want := filepath.Join(t.TempDir(), "want.xlsx")
+	if err := Generate(template, map[string]any{"items": rows}, want); err != nil {
+		t.Fatal(err)
+	}
+
+	type namedSeq iter.Seq[map[string]any]
+
+	for name, items := range map[string]any{
+		"Seq":       slices.Values(rows),
+		"named Seq": namedSeq(slices.Values(rows)),
+		"Seq2 with an error": iter.Seq2[map[string]any, error](func(yield func(map[string]any, error) bool) {
+			for _, row := range rows {
+				if !yield(row, nil) {
+					return
+				}
+			}
+		}),
+	} {
+		t.Run(name, func(t *testing.T) {
+			got := filepath.Join(t.TempDir(), "got.xlsx")
+			if err := Generate(template, map[string]any{"items": items}, got); err != nil {
+				t.Fatal(err)
+			}
+
+			if got, want := inlineTexts(t, got, 0), inlineTexts(t, want, 0); !maps.Equal(got, want) {
+				t.Errorf("%v; want %v", got, want)
+			}
+		})
+	}
+}
+
+func TestRangeIteratorNil(t *testing.T) {
+	template := buildTemplate(t, oneSheet([]string{"{{ range .items }}"}, []string{"row"}, []string{"{{ end }}"}, []string{"end"}))
+	generated := filepath.Join(t.TempDir(), "generated.xlsx")
+
+	if err := Generate(template, map[string]any{"items": iter.Seq[any](nil)}, generated); err != nil {
+		t.Fatal(err)
+	}
+
+	if got, want := inlineTexts(t, generated, 0), map[string]string{"A1": "end"}; !maps.Equal(got, want) {
+		t.Errorf("%v; want %v", got, want)
+	}
+}
+
+// An error of the iterator is the error of the render, which then leaves no file.
+func TestRangeIteratorError(t *testing.T) {
+	template := buildTemplate(t, oneSheet([]string{"{{ range .items }}"}, []string{"{{ .name }}"}, []string{"{{ end }}"}))
+	failure := errors.New("connection lost")
+	dir := t.TempDir()
+
+	stopped := false
+	items := iter.Seq2[map[string]any, error](func(yield func(map[string]any, error) bool) {
+		if yield(map[string]any{"name": "a"}, nil) {
+			stopped = !yield(nil, failure)
+		}
+	})
+
+	err := Generate(template, map[string]any{"items": items}, filepath.Join(dir, "generated.xlsx"))
+	if !errors.Is(err, failure) {
+		t.Fatalf("error %v; want %v", err, failure)
+	}
+
+	if !stopped {
+		t.Error("the iterator was not stopped after its error")
+	}
+
+	if left, _ := os.ReadDir(dir); len(left) > 0 {
+		t.Errorf("left behind: %v", left)
 	}
 }

@@ -57,17 +57,28 @@ func (s *sheetWriter) write(node Node, content any) error {
 	case *Row:
 		return s.writeRow(node, content)
 	case *Range:
-		for item := range rangeItems(content, node.Expr) {
-			if err := s.writeAll(node.Body, item); err != nil {
-				return err
-			}
-		}
+		return s.writeRange(node, content)
 	case *Condition:
 		if checkCondition(node.Expr, content, s.funcs) {
 			return s.writeAll(node.Body, content)
 		}
 
 		return s.writeAll(node.Else, content)
+	}
+
+	return nil
+}
+
+// writeRange is apart from write, where its loop would cost every row an allocation.
+func (s *sheetWriter) writeRange(node *Range, content any) error {
+	for item, err := range rangeItems(content, node.Expr) {
+		if err != nil {
+			return err
+		}
+
+		if err := s.writeAll(node.Body, item); err != nil {
+			return err
+		}
 	}
 
 	return nil

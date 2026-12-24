@@ -3,6 +3,7 @@ package xlsxtemplater
 import (
 	"bytes"
 	"fmt"
+	"reflect"
 	"strings"
 	"sync"
 	"text/template"
@@ -140,7 +141,13 @@ func (c *Cell) simpleValue(content any) (cellValue, bool) {
 	switch value.(type) {
 	case string, int, int32, int64, uint32, uint64, float64:
 	default:
-		return cellValue{}, false
+		if c.formatNumber {
+			return cellValue{}, false
+		}
+
+		text, ok := structText(value)
+
+		return cellValue{text: text}, ok
 	}
 
 	if number, ok := plainNumberValue(value); ok {
@@ -154,6 +161,28 @@ func (c *Cell) simpleValue(content any) (cellValue, bool) {
 	text, ok := value.(string)
 
 	return cellValue{text: text}, ok
+}
+
+// structText is the String of a struct, when that is how a template prints it: fmt prefers
+// Format and Error, and reports a panic.
+func structText(value any) (text string, ok bool) {
+	stringer, ok := value.(fmt.Stringer)
+	if !ok || reflect.TypeOf(value).Kind() != reflect.Struct {
+		return "", false
+	}
+
+	switch value.(type) {
+	case fmt.Formatter, error:
+		return "", false
+	}
+
+	defer func() {
+		if recover() != nil {
+			text, ok = "", false
+		}
+	}()
+
+	return stringer.String(), true
 }
 
 type Range struct {
