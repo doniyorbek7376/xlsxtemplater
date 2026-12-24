@@ -54,6 +54,24 @@ if err != nil {
 err = tmpl.RenderTo(content, w)
 ```
 
+`range` also goes through an iterator, so the rows can be loaded while they are written instead of
+all at once. An error from an `iter.Seq2[T, error]` stops the render, which returns it:
+
+```go
+content := map[string]any{
+    "items": iter.Seq2[map[string]any, error](func(yield func(map[string]any, error) bool) {
+        for rows.Next() {
+            item, err := scan(rows)
+            if !yield(item, err) || err != nil {
+                return
+            }
+        }
+    }),
+}
+```
+
+A template with two ranges over one iterator runs it twice.
+
 After an error from `RenderTo`, discard what was written. `Render` and `Generate` leave no file
 behind and keep an existing one.
 
@@ -72,7 +90,7 @@ Use Go's `text/template` syntax directly in Excel cells:
 |--------|-------------|
 | `{{.Field}}` | Access field |
 | `{{.Nested.Field}}` | Nested field access |
-| `{{range .Items}}...{{end}}` | Loop over slice |
+| `{{range .Items}}...{{end}}` | Loop over a slice or an iterator |
 | `{{if .Condition}}...{{end}}` | Conditional |
 | `{{if .Condition}}...{{else}}...{{end}}` | If-else |
 

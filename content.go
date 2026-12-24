@@ -6,23 +6,45 @@ import (
 	"strings"
 )
 
-// rangeItems yields what a range over path goes through: the items of a slice, or the value
-// itself when it is not one.
-func rangeItems(content any, path string) iter.Seq[any] {
-	return func(yield func(any) bool) {
+var errorType = reflect.TypeFor[error]()
+
+// rangeItems yields what a range over path goes through: the items of a slice or an iterator
+// (iter.Seq, or iter.Seq2 with an error), or the value itself when it is neither.
+func rangeItems(content any, path string) iter.Seq2[any, error] {
+	return func(yield func(any, error) bool) {
 		extracted := extractContent(content, path)
 
 		rv := reflect.ValueOf(extracted)
-		if rv.Kind() != reflect.Slice && rv.Kind() != reflect.Array {
-			yield(extracted)
-
-			return
-		}
-
-		for i := range rv.Len() {
-			if !yield(rv.Index(i).Interface()) {
+		switch {
+		case rv.Kind() == reflect.Slice || rv.Kind() == reflect.Array:
+			for i := range rv.Len() {
+				if !yield(rv.Index(i).Interface(), nil) {
+					return
+				}
+			}
+		case rv.Kind() == reflect.Func && rv.Type().CanSeq():
+			if rv.IsNil() {
 				return
 			}
+
+			for item := range rv.Seq() {
+				if !yield(item.Interface(), nil) {
+					return
+				}
+			}
+		case rv.Kind() == reflect.Func && rv.Type().CanSeq2() && rv.Type().In(0).In(1) == errorType:
+			if rv.IsNil() {
+				return
+			}
+
+			for item, itemErr := range rv.Seq2() {
+				err, _ := itemErr.Interface().(error)
+				if !yield(item.Interface(), err) {
+					return
+				}
+			}
+		default:
+			yield(extracted, nil)
 		}
 	}
 }
